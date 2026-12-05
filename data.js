@@ -55,11 +55,11 @@ window.VIDEOS = [
   {s:'bd-10', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'Affiliate powerhouses we trust', f:'Affiliate powerhouses we trust post.mp4'},
   {s:'bd-11', p:'bigdeal', r:'9:16', d:'Mar 2025', t:'See you at Affhub Kyiv', f:'Affhub x BigDeal stories v.2.mp4'},
   {s:'bd-12', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'What our partners are saying · AffPapa', f:'BigDeal Affpapa post glow.mp4'},
-  {s:'bd-13', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'8 March', f:'8 March v3.mp4'},
+  {s:'bd-13', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'8 March · International Women\u2019s Day', f:'8 March v3.mp4'},
   {s:'bd-14', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'Your ticket to Tier-2 traffic', f:'Your ticket to Tier-2 iGaming traffic success post v2.mp4'},
   {s:'bd-15', p:'bigdeal', r:'9:16', d:'Mar 2025', t:'Let’s meet at Pidpal · stories', f:'Pidpal stories v4.mp4'},
   {s:'bd-16', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'Let’s meet at Pidpal · post', f:'Pidpal post v3.mp4'},
-  {s:'bd-17', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'OnlyWin meme', f:'OnlyWin meme 1080x1350.mp4'},
+  {s:'bd-17', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'POV: you hit the jackpot · OnlyWin meme', f:'OnlyWin meme 1080x1350.mp4'},
   {s:'bd-18', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'Tap into new markets', f:'Tap into new markets! post.mp4'},
   {s:'bd-19', p:'bigdeal', r:'4:5',  d:'Feb 2025', t:'Here’s your affiliate Valentine', f:'1 Valentine_s day.mp4'},
   {s:'bd-20', p:'bigdeal', r:'4:5',  d:'Mar 2025', t:'OnlyWin gamer profile', f:'Unlock the profile of OnlyWin orange faded.mp4'},
@@ -73,27 +73,27 @@ window.VIDEOS = [
   {s:'ow-03', p:'onlywin', r:'1:1',  d:'Oct 2025', t:'To all new players · square', f:'vid2 1080x1080 1.mp4'},
   {s:'ow-04', p:'onlywin', r:'16:9', d:'Oct 2025', t:'Get ready — your win streak is calling', f:'Get ready — your win streak is calling! 1920x1080 en.mp4'},
   {s:'ow-05', p:'onlywin', r:'9:16', d:'Oct 2025', t:'Get ready — your win streak is calling', f:'Get ready — your win streak is calling! 1080x1920 en.mp4'},
-  {s:'ow-06', p:'onlywin', r:'16:9', d:'Oct 2025', t:'Promo spot 01', f:'vid1.mp4'},
-  {s:'ow-07', p:'onlywin', r:'16:9', d:'Oct 2025', t:'Promo spot 01 · extended', f:'onlywin vid1.mp4'},
-  {s:'ow-08', p:'onlywin', r:'9:16', d:'Oct 2025', t:'Promo spot 01 · vertical', f:'Vid 1 Горизонтальный 1.mp4'},
-  {s:'ow-09', p:'onlywin', r:'16:9', d:'Oct 2025', t:'Promo spot 02', f:'Vid V2.mp4'},
-  {s:'ow-10', p:'onlywin', r:'9:16', d:'Oct 2025', t:'Promo spot 02 · vertical', f:'Vid2 Горизонтальный 1.mp4'},
+  {s:'ow-06', p:'onlywin', r:'16:9', d:'Oct 2025', t:'Coin Strike · play now', f:'vid1.mp4'},
+  {s:'ow-07', p:'onlywin', r:'16:9', d:'Oct 2025', t:'Gates of Olympus · tumble win', f:'onlywin vid1.mp4'},
+  {s:'ow-08', p:'onlywin', r:'9:16', d:'Oct 2025', t:'Coin Strike · vertical', f:'Vid 1 Горизонтальный 1.mp4'},
+  {s:'ow-09', p:'onlywin', r:'16:9', d:'Oct 2025', t:'Superb win', f:'Vid V2.mp4'},
+  {s:'ow-10', p:'onlywin', r:'9:16', d:'Oct 2025', t:'Superb win · vertical', f:'Vid2 Горизонтальный 1.mp4'},
   {s:'ow-11', p:'onlywin', r:'9:16', d:'Oct 2025', t:'C$3000 + 300 FS welcome bonus', f:'vid3 1080x1920.mp4'},
 
   // KSpace · Fintex
   {s:'ks-01', p:'kspace', r:'9:16', d:'Dec 2026', t:'Між своїми · transfers', f:'01-1_Між своїми_final_01.mp4'},
-  {s:'ks-02', p:'kspace', r:'9:16', d:'Nov 2026', t:'Роздріб і торгівля · retail & trade', f:'01 - Роздріб і торгівля 9x16.mp4'},
+  {s:'ks-02', p:'kspace', r:'9:16', d:'Nov 2026', t:'Роздріб і торгівля · cash pickup', f:'01 - Роздріб і торгівля 9x16.mp4'},
   {s:'ks-03', p:'kspace', r:'9:16', d:'Dec 2026', t:'For freelancers', f:'KSpace_08-1a_frilanser_v7.mp4'},
   {s:'ks-04', p:'kspace', r:'9:16', d:'Dec 2026', t:'Currency exchange', f:'KSpace_10-1_v6.2.mp4'},
-  {s:'ks-05', p:'kspace', r:'16:9', d:'Nov 2026', t:'KSpace brand ad', f:'KSpace_ad_A_edit8.mp4'},
+  {s:'ks-05', p:'kspace', r:'16:9', d:'Nov 2026', t:'KSpace brand ad · branches across Ukraine', f:'KSpace_ad_A_edit8.mp4'},
 
   // Affiliate creatives
   {s:'cr-01', p:'creatives', r:'9:16', d:'Jun 2026', t:'Big Bass Splash', f:'CREO_06.mp4'},
   {s:'cr-02', p:'creatives', r:'9:16', d:'Jul 2026', t:'Royal Joker', f:'51.mp4'},
   {s:'cr-03', p:'creatives', r:'9:16', d:'Jul 2026', t:'Fruit Love Fever', f:'1558%20FRUIT%20LOVE%20FEVER%20ENG.mp4'},
-  {s:'cr-04', p:'creatives', r:'1:1',  d:'May 2026', t:'Darts bull', f:'CREO_01.mp4'},
+  {s:'cr-04', p:'creatives', r:'1:1',  d:'May 2026', t:'Darts bull · cash win', f:'CREO_01.mp4'},
   {s:'cr-05', p:'creatives', r:'1:1',  d:'Jul 2026', t:'Gates of Olympus', f:'CREO_04.mp4'},
-  {s:'cr-06', p:'creatives', r:'1:1',  d:'Jun 2026', t:'Snoop Dogg Dollars', f:'CREO_02.mp4'}
+  {s:'cr-06', p:'creatives', r:'1:1',  d:'Jun 2026', t:'Snoop Dogg Dollars · $850 win', f:'CREO_02.mp4'}
 ];
 
 /* clips in the "Reel" strip on the home page */
