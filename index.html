@@ -68,6 +68,11 @@ body>:not(#bgfx){position:relative;z-index:1}
   .nav .btn{width:44px;padding:0;justify-content:center;gap:0}
 }
 @media (max-width:370px){.switch a{padding:0 8px;font-size:12px}.nav-right .brand{font-size:14px}}
+
+/* red hover highlight for outlined buttons, plates and cards */
+.btn,.facts div,.outcome div,.scope div,.kit .card,.pcard,.tile,.nextcase,.casebar .back,.clip .frame,.reel-ctrl button,.lb button,.lb .x,.lb .nv{transition:border-color .25s,box-shadow .3s,transform .35s,background .2s,color .2s}
+.btn:not(.primary):hover,.casebar .back:hover,.nextcase:hover,.pcard:hover,.tile:hover,.facts div:hover,.outcome div:hover,.scope div:hover,.kit .card:hover,.reel-ctrl button:hover,.lb button:hover,.lb .x:hover,.lb .nv:hover,.clip:hover .frame{border-color:rgba(255,59,13,.75);box-shadow:0 0 26px -4px rgba(255,59,13,.45)}
+.btn:not(.primary):hover,.casebar .back:hover{color:#fff}
 </style>
 </head>
 <body>
