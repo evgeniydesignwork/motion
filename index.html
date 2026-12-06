@@ -155,7 +155,8 @@ html.js .fit.fitwrap em::after{content:" "}
 .reel-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
 .reel-ctrl button:hover{border-color:rgba(255,255,255,.3)}
 .reel-ctrl svg{width:18px;height:18px}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(28px,calc((100vw - var(--max))/2 + 28px)) 12px;scrollbar-width:none}
+.strip{--pad:max(28px,calc((100vw - var(--max))/2 + 28px));display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 12px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.strip::after{content:"";flex:0 0 1px}
 .strip::-webkit-scrollbar{display:none}
 .strip .clip{flex:0 0 clamp(170px,19vw,230px);scroll-snap-align:start}
 
