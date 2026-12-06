@@ -371,7 +371,7 @@ function renderCase(id) {
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const load = vd => { if (!vd.src) vd.src = vd.dataset.src; };
-const play = vd => { if (reduce) return; load(vd); const pr = vd.play(); if (pr) pr.catch(() => {}); };
+const play = vd => { load(vd); vd.muted = true; const pr = vd.play(); if (pr) pr.catch(() => {}); };
 const stop = vd => { vd.pause(); };
 const io = new IntersectionObserver(es => es.forEach(e => {
   const vd = e.target;
