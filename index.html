@@ -365,7 +365,8 @@ function renderCase(id) {
       <div class="grid ${RATIO[r]}">${list.map(v => clip(v, V.indexOf(v))).join('')}</div></div>`;
   }).join('');
   const n = P[(k + 1) % P.length], a = document.getElementById('c-next');
-  a.href = '#' + n.id; a.querySelector('b').textContent = n.name;
+  const last = k === P.length - 1;
+  a.href = last ? '#home' : '#' + n.id; a.querySelector('span').textContent = last ? 'Back to' : 'Next case'; a.querySelector('b').textContent = last ? 'All Motion work' : n.name;
   wire(document.getElementById('c-body'));
 }
 
@@ -418,15 +419,17 @@ document.addEventListener('keydown', e => {
 
 /* routing */
 const ids = P.map(p => p.id);
+function toTop() { const de = document.documentElement, sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; const t = () => { window.scrollTo(0, 0); de.scrollTop = 0; document.body.scrollTop = 0; }; t(); requestAnimationFrame(() => { t(); setTimeout(() => { t(); de.style.scrollBehavior = sb; }, 60); }); }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function show() {
   document.documentElement.classList.add('routed');
   const h = (location.hash || '').slice(1);
   const isCase = ids.includes(h);
   document.querySelectorAll('[data-view]').forEach(el => el.classList.toggle('on', el.dataset.view === (isCase ? 'case' : 'home')));
   if (lb.classList.contains('on')) close();
-  if (isCase) { renderCase(h); window.scrollTo(0, 0); return; }
+  if (isCase) { renderCase(h); toTop(); return; }
   if (h === 'work' || h === 'contact') { const t = document.getElementById(h); if (t) t.scrollIntoView(); return; }
-  window.scrollTo(0, 0);
+  toTop();
 }
 addEventListener('hashchange', show); show();
 
