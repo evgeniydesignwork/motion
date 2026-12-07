@@ -382,8 +382,8 @@ const play = vd => { load(vd); vd.muted = true; const pr = vd.play(); if (pr) pr
 const stop = vd => { vd.pause(); };
 const io = new IntersectionObserver(es => es.forEach(e => {
   const vd = e.target;
-  if (e.isIntersecting && e.intersectionRatio > .55) play(vd); else stop(vd);
-}), {threshold: [0, .55, 1]});
+  if (e.isIntersecting && e.intersectionRatio > .2) play(vd); else stop(vd);
+}), {threshold: [0, .2, .55, 1]});
 function wire(root) {
   root.querySelectorAll('.clip video').forEach(vd => {
     if (fine) { const c = vd.closest('.clip'); c.addEventListener('mouseenter', () => play(vd)); c.addEventListener('mouseleave', () => stop(vd)); }
@@ -480,6 +480,9 @@ document.querySelectorAll('.fit').forEach(h => {
 
 /* unified project card size (3:2 cover, as Graphic) */
 .pcard .thumb{aspect-ratio:3/2;height:auto;min-height:0}.pcard .thumb .mini{max-height:none}
+
+/* equal card heights within the list (2-column layout) */
+@media (min-width:861px){.plist{grid-auto-rows:1fr}.pcard .thumb{width:100%;height:100%}}
 </style>
 </body>
 </html>
