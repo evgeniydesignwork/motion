@@ -334,7 +334,7 @@ const byP = id => V.filter(v => v.p === id);
 const clip = (v, i) => `<button class="clip" type="button" data-i="${i}" aria-label="Play ${esc(v.t)}">
   <div class="frame" style="aspect-ratio:${AR[v.r]}">
     <img src="media/${esc(v.s)}.jpg" alt="" loading="lazy" decoding="async">
-    <video muted loop playsinline preload="none" data-src="media/${esc(v.s)}.mp4"></video>
+    <video muted loop playsinline preload="none" data-src="media/p/${esc(v.s)}.mp4"></video>
     <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></span>
   </div>
   <div><div class="t">${esc(v.t)}</div><div class="s">${esc(v.r)}${v.d ? ' · ' + esc(v.d) : ''}</div></div>
@@ -346,7 +346,7 @@ document.getElementById('strip').innerHTML = window.REEL.map(s => { const i = V.
 document.getElementById('plist').innerHTML = P.map((p, k) => {
   const cov = p.cover.map(s => V.find(v => v.s === s)).filter(Boolean);
   return `<a class="pcard" href="#${p.id}">
-    <div class="thumb">${cov.map(v => `<div class="mini" style="aspect-ratio:${AR[v.r]}"><img src="media/${esc(v.s)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${esc(v.s)}.mp4" data-auto></video></div>`).join('')}</div>
+    <div class="thumb">${cov.map(v => `<div class="mini" data-r="${esc(v.r)}" style="aspect-ratio:${AR[v.r]}"><img src="media/${esc(v.s)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/p/${esc(v.s)}.mp4" data-auto></video></div>`).join('')}</div>
     <div class="body"><div><div class="num">${String(k+1).padStart(2,'0')} / ${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div>
     <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag">${byP(p.id).length} videos</span></div></div>
   </a>`;
@@ -392,6 +392,20 @@ function wire(root) {
   root.querySelectorAll('video[data-auto]').forEach(vd => io.observe(vd));
 }
 wire(document);
+
+/* project-card covers: scale the 2–3 clips together so each keeps its full frame */
+const RATIO_N = {'9:16':9/16,'4:5':4/5,'1:1':1,'16:9':16/9};
+function fitThumb(t) {
+  const minis = [...t.querySelectorAll('.mini')]; if (!minis.length) return;
+  const cs = getComputedStyle(t), gap = parseFloat(cs.columnGap) || 8;
+  const W = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const H = t.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const ars = minis.map(m => RATIO_N[m.dataset.r] || 9/16);
+  const h = Math.max(0, Math.min(H, (W - gap * (minis.length - 1)) / ars.reduce((a, b) => a + b, 0)));
+  minis.forEach((m, i) => { m.style.height = h + 'px'; m.style.width = h * ars[i] + 'px'; m.style.flex = '0 0 auto'; });
+}
+const thumbRO = new ResizeObserver(es => es.forEach(e => fitThumb(e.target)));
+document.querySelectorAll('.pcard .thumb').forEach(t => { fitThumb(t); thumbRO.observe(t); });
 
 /* lightbox */
 const lb = document.getElementById('lb'), lbv = document.getElementById('lbv'), lbc = document.getElementById('lbc');
@@ -483,6 +497,8 @@ document.querySelectorAll('.fit').forEach(h => {
 
 /* equal card heights within the list (2-column layout) */
 @media (min-width:861px){.plist{grid-auto-rows:1fr}.pcard .thumb{width:100%;height:100%}}
+/* touch screens: no sticky hover glow after a tap */
+@media (hover:none){.btn:not(.primary):hover,.casebar .back:hover,.nextcase:hover,.pcard:hover,.tile:hover,.facts div:hover,.outcome div:hover,.scope div:hover,.kit .card:hover,.reel-ctrl button:hover,.lb button:hover,.lb .x:hover,.lb .nv:hover,.clip:hover .frame{border-color:var(--line);box-shadow:none;transform:none}}
 </style>
 </body>
 </html>
