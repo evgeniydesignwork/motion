@@ -377,14 +377,19 @@ function renderCase(id) {
 /* playback: hover on mouse, in-view on touch */
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const load = vd => { if (!vd.src) vd.src = vd.dataset.src; };
+const load = vd => { if (!vd.src) { vd.preload = 'auto'; vd.src = vd.dataset.src; vd.load(); } };
 const play = vd => { load(vd); vd.muted = true; const pr = vd.play(); if (pr) pr.catch(() => {}); };
 const stop = vd => { vd.pause(); };
 const io = new IntersectionObserver(es => es.forEach(e => {
   const vd = e.target;
   if (e.isIntersecting && e.intersectionRatio > .2) play(vd); else stop(vd);
 }), {threshold: [0, .2, .55, 1]});
+/* start downloading a little before a video scrolls into view, so it plays at once */
+const near = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { load(e.target); near.unobserve(e.target); }
+}), {rootMargin: '600px 0px'});
 function wire(root) {
+  root.querySelectorAll('video[data-src]').forEach(vd => near.observe(vd));
   root.querySelectorAll('.clip video').forEach(vd => {
     if (fine) { const c = vd.closest('.clip'); c.addEventListener('mouseenter', () => play(vd)); c.addEventListener('mouseleave', () => stop(vd)); }
     else io.observe(vd);
