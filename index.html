@@ -498,11 +498,6 @@ document.querySelectorAll('.fit').forEach(h => {
 .hero{padding-top:56px}
 @media (max-width:860px){.hero{padding-top:40px}}
 
-/* unified project card size (3:2 cover, as Graphic) */
-.pcard .thumb{aspect-ratio:3/2;height:auto;min-height:0}.pcard .thumb .mini{max-height:none}
-
-/* equal card heights within the list (2-column layout) */
-@media (min-width:861px){.plist{grid-auto-rows:1fr}.pcard .thumb{width:100%;height:100%}}
 /* touch screens: no sticky hover glow after a tap */
 @media (hover:none){.btn:not(.primary):hover,.casebar .back:hover,.nextcase:hover,.pcard:hover,.tile:hover,.facts div:hover,.outcome div:hover,.scope div:hover,.kit .card:hover,.reel-ctrl button:hover,.lb button:hover,.lb .x:hover,.lb .nv:hover,.clip:hover .frame{border-color:var(--line);box-shadow:none;transform:none}}
 </style>
