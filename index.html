@@ -407,8 +407,9 @@ function fitThumb(t) {
   const W = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const H = t.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   const ars = minis.map(m => RATIO_N[m.dataset.r] || 9/16);
-  const h = Math.max(0, Math.min(H, (W - gap * (minis.length - 1)) / ars.reduce((a, b) => a + b, 0)));
-  minis.forEach((m, i) => { m.style.height = h + 'px'; m.style.width = h * ars[i] + 'px'; m.style.flex = '0 0 auto'; });
+  /* fill the whole thumb: keep relative proportions, crop slightly (object-fit:cover) instead of leaving gaps */
+  const avail = Math.max(0, W - gap * (minis.length - 1)), sum = ars.reduce((a, b) => a + b, 0);
+  minis.forEach((m, i) => { m.style.height = H + 'px'; m.style.width = (avail * ars[i] / sum) + 'px'; m.style.flex = '0 0 auto'; });
 }
 const thumbRO = new ResizeObserver(es => es.forEach(e => fitThumb(e.target)));
 document.querySelectorAll('.pcard .thumb').forEach(t => { fitThumb(t); thumbRO.observe(t); });
@@ -500,6 +501,10 @@ document.querySelectorAll('.fit').forEach(h => {
 
 /* touch screens: no sticky hover glow after a tap */
 @media (hover:none){.btn:not(.primary):hover,.casebar .back:hover,.nextcase:hover,.pcard:hover,.tile:hover,.facts div:hover,.outcome div:hover,.scope div:hover,.kit .card:hover,.reel-ctrl button:hover,.lb button:hover,.lb .x:hover,.lb .nv:hover,.clip:hover .frame{border-color:var(--line);box-shadow:none;transform:none}}
+/* project thumbs: fill edge to edge, even 8px gaps, radius concentric with the card (18 - 8 = 10) */
+.pcard .thumb{padding:8px;gap:8px;align-items:stretch}
+.pcard .thumb .mini{max-height:none;border-radius:10px}
+.pcard .thumb .mini video,.pcard .thumb .mini img{width:100%;height:100%;object-fit:cover}
 </style>
 </body>
 </html>
