@@ -335,7 +335,7 @@ const byP = id => V.filter(v => v.p === id);
 const clip = (v, i) => `<button class="clip" type="button" data-i="${i}" aria-label="Play ${esc(v.t)}">
   <div class="frame" style="aspect-ratio:${AR[v.r]}">
     <img src="media/${esc(v.s)}.jpg" alt="" loading="lazy" decoding="async">
-    <video muted loop playsinline preload="none" data-src="media/p/${esc(v.s)}.mp4"></video>
+    <video muted loop playsinline preload="none" data-src="media/p/${esc(v.s)}.mp4?v=720"></video>
     <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></span>
   </div>
   <div><div class="t">${esc(v.t)}</div><div class="s">${esc(v.r)}${v.d ? ' · ' + esc(v.d) : ''}</div></div>
@@ -347,7 +347,7 @@ document.getElementById('strip').innerHTML = window.REEL.map(s => { const i = V.
 document.getElementById('plist').innerHTML = P.map((p, k) => {
   const cov = p.cover.map(s => V.find(v => v.s === s)).filter(Boolean);
   return `<a class="pcard" href="#${p.id}">
-    <div class="thumb">${cov.map(v => `<div class="mini" data-r="${esc(v.r)}" style="aspect-ratio:${AR[v.r]}"><img src="media/${esc(v.s)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/p/${esc(v.s)}.mp4" data-auto></video></div>`).join('')}</div>
+    <div class="thumb">${cov.map(v => `<div class="mini" data-r="${esc(v.r)}" style="aspect-ratio:${AR[v.r]}"><img src="media/${esc(v.s)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/p/${esc(v.s)}.mp4?v=720" data-auto></video></div>`).join('')}</div>
     <div class="body"><div><div class="num">${String(k+1).padStart(2,'0')} / ${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div>
     <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag">${byP(p.id).length} videos</span></div></div>
   </a>`;
