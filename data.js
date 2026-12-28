@@ -87,6 +87,7 @@ window.VIDEOS = [
   {s:'ks-04', p:'kspace', r:'9:16', d:'Dec 2026', t:'Currency exchange', f:'KSpace_10-1_v6.2.mp4'},
   {s:'ks-06', p:'kspace', r:'9:16', d:'Dec 2026', t:'Простір', f:'Prostir_v1.mp4'},
   {s:'ks-07', p:'kspace', r:'9:16', d:'Dec 2026', t:'Лист собі', f:'Lyst_sobi_v1.mp4'},
+  {s:'ks-08', p:'kspace', r:'9:16', d:'Dec 2026', t:'Гроші без відстаней', f:'Video_1.mp4'},
   {s:'ks-05', p:'kspace', r:'16:9', d:'Nov 2026', t:'KSpace brand ad · branches across Ukraine', f:'KSpace_ad_A_edit8.mp4'},
 
   // Affiliate creatives
