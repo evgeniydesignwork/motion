@@ -508,6 +508,8 @@ document.querySelectorAll('.fit').forEach(h => {
 .pcard .thumb{padding:8px;gap:8px;align-items:stretch}
 .pcard .thumb .mini{max-height:none;border-radius:10px}
 .pcard .thumb .mini video,.pcard .thumb .mini img{width:100%;height:100%;object-fit:cover}
+/* the viewer must stay above the page; a later body > * rule was overriding position:fixed */
+body .lb{position:fixed!important;z-index:200!important}
 </style>
 </body>
 </html>
